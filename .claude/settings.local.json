@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python --version 2>&1)",
+      "PowerShell(py --version 2>&1)",
+      "PowerShell(pip install pdfplumber --quiet 2>&1)",
+      "PowerShell(tail -3)",
+      "Read(//c/Users/mehek/.claude/**)"
+    ]
+  }
+}

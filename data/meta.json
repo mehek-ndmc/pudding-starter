@@ -1,16 +1,16 @@
 {
-	"title": "Title Case Hed Goes Here",
-	"description": "Sentence case dek goes down here. Modify these in data/meta.json.",
-	"site": "https://pudding.cool",
-	"siteName": "The Pudding",
-	"url": "https://pudding.cool/year/month/name/",
-	"keywords": "tk",
-	"imgFacebook": "https://pudding.cool/year/month/name/assets/social/social-facebook.jpg",
-	"imgTwitter": "https://pudding.cool/year/month/name/assets/social/social-twitter.jpg",
+	"title": "District-wise Hotspot Analysis of Tuberculosis in India",
+	"description": "This website serves as an internal interactive RA Seminar project",
+	"site": "https://www.ndmconsortium.com",
+	"siteName": "National Disease Modelling Consortium, IIT Bombay",
+	"url": "",
+	"keywords": "tuberculosis, TB, India, hotspot analysis, Ni-kshay, NFHS-5, public health, disease mapping",
+	"imgFacebook": "assets/social/social-facebook.jpg",
+	"imgTwitter": "assets/social/social-twitter.jpg",
 	"author": {
-		"name": "The Pudding",
-		"url": "https://pudding.cool/author/the-pudding-team",
-		"twitterHandle": "@puddingviz"
+		"name": "Mehek Agrawal",
+		"url": "https://ndmc.iitb.ac.in",
+		"twitterHandle": ""
 	},
 	"lorem": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis mollis neque sit amet sollicitudin vehicula. Maecenas fringilla mi non lacus mattis elementum. Curabitur dignissim faucibus justo."
 }

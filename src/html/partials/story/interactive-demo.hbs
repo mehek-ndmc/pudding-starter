@@ -1,0 +1,41 @@
+<section class='section-demo' id='methods'>
+	<div class='prose'>
+		<h2>How the Calculations Work</h2>
+		<p>
+			Below is a 4×4 grid of <strong>16 fictional districts</strong> with fake TB notification rates
+			(per 100,000 population). Click any district to see the full step-by-step calculation for each method.
+		</p>
+	</div>
+
+	<div class='demo-wrapper'>
+
+		<div class='demo-tabs'>
+			<button class='demo-tab is-active' data-method='getis'>Getis-Ord G<sub>i</sub>*</button>
+			<button class='demo-tab' data-method='moran'>Local Moran's I</button>
+		</div>
+
+		<div class='demo-body'>
+
+			<div class='demo-left'>
+				<p class='demo-instruction'>Click a district to begin</p>
+				<div class='demo-grid' id='demo-grid'></div>
+				<div class='demo-legend'>
+					<div class='demo-legend__scale'></div>
+					<div class='demo-legend__labels'>
+						<span>Low TB rate</span>
+						<span>High TB rate</span>
+					</div>
+				</div>
+			</div>
+
+			<div class='demo-right'>
+				<div id='demo-steps'>
+					<div class='demo-prompt'>
+						<p>← Select a district on the grid to see the step-by-step calculation.</p>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>

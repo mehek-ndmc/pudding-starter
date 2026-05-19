@@ -1,1 +1,812 @@
-/* CUSTOM STORY STYLE */
+// ── Scrollytelling layout ─────────────────────────────────────────────────
+
+#background
+	position relative
+
+// Sticky full-screen figure — sits behind the text
+.scrolly-figure
+	position sticky
+	top 0
+	left 0
+	width 100%
+	height 100vh
+	overflow hidden
+	background-color #0f1729
+	z-index 0
+	pointer-events none
+
+	svg
+		position absolute
+		top 0
+		left 0
+		width 100%
+		height 100%
+
+// Centre overlay label (SA > 0 etc.)
+.scrolly-label
+	position absolute
+	bottom 2.5rem
+	left 50%
+	transform translateX(-50%)
+	font-family $sans-display
+	font-weight 700
+	set-type-size(large, false)
+	letter-spacing 0.04em
+	padding 0.4rem 1.2rem
+	border-radius 3px
+	white-space nowrap
+	transition background-color 400ms, color 400ms, opacity 300ms
+	opacity 0
+
+	&.is-hot
+		background-color rgba(231,76,60,0.9)
+		color $white
+		opacity 1
+
+	&.is-neutral
+		background-color rgba(255,255,255,0.15)
+		color $white
+		opacity 1
+
+	&.is-cold
+		background-color rgba(41,128,185,0.9)
+		color $white
+		opacity 1
+
+// Steps scroll over the sticky figure
+.scrolly-steps
+	position relative
+	z-index 1
+	margin-top -100vh               // pull up to overlap figure
+	padding-top 50vh
+	padding-bottom 50vh
+	pointer-events none             // let scroll pass to document
+
+.step
+	display flex
+	justify-content center
+	margin-bottom 80vh
+	pointer-events none
+
+	&:last-child
+		margin-bottom 0
+
+// Text card that floats over the figure
+.step-card
+	pointer-events all
+	max-width 28rem
+	background rgba(255,255,255,0.94)
+	backdrop-filter blur(4px)
+	padding 1.75rem 2rem
+	border-radius 6px
+	box-shadow 0 8px 32px rgba(0,0,0,0.45)
+	opacity 0
+	transform translateY(16px)
+	transition opacity 350ms ease, transform 350ms ease
+
+	h2
+		margin-top 0
+
+	h3, h4
+		margin-top 0.5rem
+
+	p
+		margin-bottom 0
+		set-type-size(root, false)
+		line-height 1.7
+
+	&--quote
+		background rgba(15,23,41,0.92)
+		color $white
+		border-left 4px solid rgba(255,255,255,0.4)
+
+		blockquote
+			margin 0
+			set-type-size(large, false)
+			font-style italic
+			line-height 1.5
+			font-family $serif
+
+		cite
+			display block
+			margin-top 1rem
+			set-type-size(small, false)
+			opacity 0.65
+			font-style normal
+			font-family $sans
+
+	&--reason
+		border-top 4px solid $off-black
+
+	&--warning
+		background rgba(40,40,40,0.95)
+		color $white
+		border-left 4px solid #e74c3c
+
+		p
+			color $off-white
+
+		strong
+			color $white
+
+// Active step: fade in
+.step.is-active .step-card
+	opacity 1
+	transform translateY(0)
+
+.step-badge
+	display inline-block
+	set-type-size(xx-small, false)
+	font-family $sans
+	font-weight 700
+	letter-spacing 0.06em
+	text-transform uppercase
+	padding 0.2rem 0.6rem
+	border-radius 2px
+	margin-bottom 0.5rem
+
+	&--hot
+		background-color #fde8e8
+		color #c1392b
+
+	&--neutral
+		background-color #f0f0f0
+		color #7f8c8d
+
+	&--cold
+		background-color #e8f0fd
+		color #2980b9
+
+.step-reason-num
+	display block
+	font-family $sans-display
+	font-weight 900
+	set-type-size(xx-large, false)
+	color #e8e8e8
+	line-height 1
+	margin-bottom 0.25rem
+
+.step-conclusion
+	margin-top 1rem
+	font-family $sans
+	font-weight 700
+	set-type-size(large, false)
+	color $white
+
+// ── Interactive demo ──────────────────────────────────────────────────────
+
+.section-demo
+	padding 3rem 1rem 4rem
+
+.demo-wrapper
+	max-width 960px
+	margin 0 auto
+
+// Tabs
+.demo-tabs
+	display flex
+	border-bottom 2px solid $off-black
+	margin-bottom 0
+
+.demo-tab
+	font-family $sans
+	font-weight 700
+	set-type-size(small, false)
+	padding 0.6rem 1.5rem
+	border none
+	background transparent
+	cursor pointer
+	color $gray
+	border-bottom 3px solid transparent
+	margin-bottom -2px
+	transition color 150ms
+
+	&.is-active
+		color $off-black
+		border-bottom-color $off-black
+
+	&:hover:not(.is-active)
+		color $off-black
+
+// Two-column layout
+.demo-body
+	display flex
+	flex-direction column
+	gap 2rem
+	padding-top 1.5rem
+
+	+mq('bp-4')
+		flex-direction row
+		align-items flex-start
+
+.demo-left
+	flex-shrink 0
+
+	+mq('bp-4')
+		width 280px
+
+.demo-right
+	flex 1
+	min-width 0
+
+.demo-instruction
+	set-type-size(x-small, false)
+	font-family $sans
+	color $gray
+	margin 0 0 0.5rem 0
+	text-align center
+
+// Grid
+.demo-grid
+	display grid
+	grid-template-columns repeat(4, 1fr)
+	gap 3px
+	width 100%
+
+.demo-cell
+	aspect-ratio 1
+	display flex
+	flex-direction column
+	align-items center
+	justify-content center
+	cursor pointer
+	border-radius 2px
+	transition opacity 150ms, transform 100ms, box-shadow 100ms
+	padding 4px 2px
+	text-align center
+
+	&:hover
+		transform scale(1.04)
+		box-shadow 0 2px 8px rgba(0,0,0,0.2)
+		z-index 1
+		position relative
+
+	&.is-selected
+		box-shadow 0 0 0 3px $off-black
+		transform scale(1.06)
+		z-index 2
+		position relative
+
+	&.is-neighbor
+		opacity 1
+
+	&.is-dim
+		opacity 0.35
+
+.demo-cell__name
+	display block
+	font-family $sans
+	font-weight 700
+	set-type-size(xx-small, false)
+	line-height 1.2
+
+.demo-cell__val
+	display block
+	font-family $sans-display
+	font-weight 900
+	set-type-size(small, false)
+	line-height 1.2
+
+// Legend
+.demo-legend
+	margin-top 0.5rem
+
+	&__scale
+		height 8px
+		border-radius 4px
+		background linear-gradient(to right, rgb(255,255,220), rgb(255,165,0), rgb(139,0,0))
+
+	&__labels
+		display flex
+		justify-content space-between
+		margin-top 0.25rem
+		set-type-size(xx-small, false)
+		font-family $sans
+		color $gray
+
+// Prompt
+.demo-prompt
+	color $gray
+	font-family $sans
+	set-type-size(small, false)
+	padding 2rem 1rem
+	border 2px dashed #ddd
+	border-radius 4px
+	text-align center
+
+	p
+		margin 0
+
+// Step cards
+.step-card
+	border 1px solid #e0e0e0
+	border-radius 4px
+	margin-bottom 1rem
+	overflow hidden
+
+	&__hd
+		display flex
+		align-items center
+		gap 0.75rem
+		background-color #f5f5f0
+		padding 0.6rem 1rem
+		border-bottom 1px solid #e0e0e0
+
+	&__num
+		display inline-flex
+		align-items center
+		justify-content center
+		width 1.6rem
+		height 1.6rem
+		border-radius 50%
+		background-color $off-black
+		color $white
+		font-family $sans
+		font-weight 700
+		set-type-size(x-small, false)
+		flex-shrink 0
+
+	&__title
+		margin 0
+		set-type-size(small, false)
+		font-family $sans
+		font-weight 700
+
+	&__bd
+		padding 1rem
+		set-type-size(x-small, false)
+		font-family $sans
+		line-height 1.6
+
+		p
+			margin 0.4rem 0
+
+// Step sub-elements
+.sstats
+	display flex
+	gap 1rem
+	flex-wrap wrap
+	margin 0.5rem 0
+
+.sstat
+	background-color #f5f5f0
+	border-radius 3px
+	padding 0.4rem 0.75rem
+	text-align center
+
+	span
+		display block
+		set-type-size(xx-small, false)
+		color $gray
+
+	strong
+		display block
+		set-type-size(root, false)
+		font-family $sans-display
+
+.sv
+	font-family $sans-display
+	font-weight 700
+	color $off-black
+	background-color #fff3cd
+	padding 0.1rem 0.3rem
+	border-radius 2px
+
+	&--lg
+		set-type-size(large, false)
+		padding 0.2rem 0.5rem
+
+.seq
+	font-family 'Courier New', monospace
+	set-type-size(x-small, false)
+	color #444
+	margin 0.3rem 0
+
+.sformula
+	font-family $sans
+	font-weight 700
+	color $off-black
+	margin 0.3rem 0
+
+.snote
+	color $gray
+	set-type-size(xx-small, false)
+	font-style italic
+	margin 0.3rem 0
+
+// Neighbour chips
+.schips
+	display flex
+	flex-wrap wrap
+	gap 0.4rem
+	margin 0.5rem 0
+
+.schip
+	border 1px solid #ddd
+	border-radius 3px
+	padding 0.3rem 0.5rem
+	text-align center
+	background-color $white
+	set-type-size(xx-small, false)
+	line-height 1.4
+
+	small
+		display block
+		color $gray
+
+	strong
+		display block
+		font-family $sans-display
+
+	&--self
+		border-color $off-black
+		background-color #f0f0f0
+
+// Z-score bar (in steps)
+.szsbar
+	display flex
+	border-radius 3px
+	overflow hidden
+	margin 0.5rem 0
+	set-type-size(xx-small, false)
+	text-align center
+
+	> div
+		flex 1
+		padding 0.5rem
+		opacity 0.35
+		line-height 1.4
+		transition opacity 150ms
+
+		&.is-hit
+			opacity 1
+			font-weight 700
+
+	&__cold
+		background-color #2980b9
+		color $white
+
+	&__null
+		background-color #ecf0f1
+		color #555
+
+	&__hot
+		background-color #c1392b
+		color $white
+
+// Result badge
+.sresult
+	display inline-block
+	border 2px solid
+	border-radius 3px
+	padding 0.4rem 0.75rem
+	margin-top 0.5rem
+	font-family $sans
+	set-type-size(small, false)
+
+// Classification table
+.sclstable
+	width 100%
+	border-collapse collapse
+	margin 0.5rem 0
+	set-type-size(xx-small, false)
+
+	th, td
+		border 1px solid #ddd
+		padding 0.4rem 0.5rem
+		text-align center
+		vertical-align middle
+
+	th
+		background-color #f5f5f0
+		font-family $sans
+		font-weight 700
+
+	td.is-match
+		background-color #fff3cd
+		font-weight 700
+		border-color $off-black
+
+// ── Background section layout ──────────────────────────────────────────────
+
+.bg-block
+	padding 3rem 1rem
+
+	&--alt
+		background-color #f5f5f0
+
+// ── Pullquote ──────────────────────────────────────────────────────────────
+
+.pullquote
+	border-left 4px solid $off-black
+	padding 1rem 1.5rem
+	margin 2rem 0
+	font-family $sans
+	set-type-size(large, false)
+	font-style italic
+
+	cite
+		display block
+		margin-top 0.75rem
+		set-type-size(small, false)
+		font-style normal
+		color $gray
+		font-family $sans
+
+// ── Clustering pattern trio ────────────────────────────────────────────────
+
+.pattern-trio
+	display flex
+	flex-wrap wrap
+	justify-content center
+	gap 2rem
+	padding 2rem 1rem
+	max-width 700px
+	margin 0 auto
+
+.pattern-card
+	text-align center
+	width 180px
+
+	h4
+		margin-top 0.75rem
+		margin-bottom 0.25rem
+		set-type-size(root, false)
+		font-family $sans
+		font-weight 700
+
+	p
+		set-type-size(x-small, false)
+		color $gray
+		margin 0
+		line-height 1.4
+
+.dot-grid
+	display grid
+	grid-template-columns repeat(5, 1fr)
+	gap 5px
+	width 130px
+	margin 0 auto
+
+.dot
+	width 20px
+	height 20px
+	border-radius 50%
+
+	&--hot
+		background-color #c1392b
+
+	&--cold
+		background-color #2980b9
+
+	&--neutral
+		background-color #bdc3c7
+
+.pattern-label
+	display inline-block
+	margin-top 0.75rem
+	padding 0.2rem 0.6rem
+	border-radius 2px
+	set-type-size(xx-small, false)
+	font-family $sans
+	font-weight 700
+	letter-spacing 0.04em
+	text-transform uppercase
+
+	&--positive
+		background-color #fde8e8
+		color #c1392b
+
+	&--zero
+		background-color #f0f0f0
+		color #7f8c8d
+
+	&--negative
+		background-color #e8f0fd
+		color #2980b9
+
+// ── Reasons grid ──────────────────────────────────────────────────────────
+
+.reasons-grid
+	display grid
+	grid-template-columns 1fr
+	gap 1.5rem
+	max-width 860px
+	margin 2rem auto
+	padding 0 1rem
+
+	+mq('bp-3')
+		grid-template-columns 1fr 1fr
+
+.reason-card
+	background-color $white
+	border 1px solid #e0e0e0
+	border-top 4px solid $off-black
+	padding 1.5rem
+	border-radius 2px
+
+	.reason-num
+		display block
+		font-family $sans-display
+		font-weight 900
+		set-type-size(xx-large, false)
+		color #e0e0e0
+		line-height 1
+		margin-bottom 0.5rem
+
+	h4
+		margin-top 0
+		margin-bottom 0.5rem
+		set-type-size(root, false)
+		font-family $sans
+		font-weight 700
+
+	p
+		margin 0
+		set-type-size(small, false)
+		color #555
+		line-height 1.6
+
+// ── Stat callout ──────────────────────────────────────────────────────────
+
+.stat-callout
+	background-color $off-black
+	color $off-white
+	padding 1.5rem 2rem
+	margin 2rem 0
+	border-radius 2px
+
+	&__text
+		margin 0
+		set-type-size(root, false)
+		line-height 1.7
+		color $off-white
+
+		strong
+			color $white
+
+// ── HA Steps flow ─────────────────────────────────────────────────────────
+
+.steps-flow
+	display flex
+	flex-wrap wrap
+	align-items center
+	justify-content center
+	gap 0.5rem
+	padding 2rem 1rem
+	max-width 900px
+	margin 0 auto
+
+.step-item
+	background-color $white
+	border 1px solid #ddd
+	border-radius 4px
+	padding 1rem
+	text-align center
+	width 140px
+	flex-shrink 0
+
+	.step-num
+		display block
+		width 2rem
+		height 2rem
+		line-height 2rem
+		border-radius 50%
+		background-color $off-black
+		color $white
+		font-family $sans
+		font-weight 700
+		margin 0 auto 0.5rem auto
+		set-type-size(root, false)
+
+	p
+		margin 0
+		set-type-size(x-small, false)
+		line-height 1.4
+		font-family $sans
+
+	small
+		color $gray
+		set-type-size(xx-small, false)
+
+.step-arrow
+	set-type-size(large, false)
+	color #ccc
+	flex-shrink 0
+
+// ── Methods comparison table ───────────────────────────────────────────────
+
+.methods-compare
+	max-width 760px
+	margin 1.5rem auto
+	padding 0 1rem
+	font-family $sans
+	set-type-size(small, false)
+	border 1px solid #e0e0e0
+	border-radius 2px
+	overflow hidden
+
+	&__header
+		display grid
+		grid-template-columns 1.2fr 2fr 2fr
+		background-color $off-black
+		color $white
+		font-weight 700
+
+		> div
+			padding 0.75rem 1rem
+
+	&__col-label
+		text-align center
+
+	&__row
+		display grid
+		grid-template-columns 1.2fr 2fr 2fr
+		border-top 1px solid #e0e0e0
+
+		&:nth-child(odd)
+			background-color #fafafa
+
+		> div
+			padding 0.75rem 1rem
+			line-height 1.4
+
+	&__attr
+		font-weight 700
+		color $off-black
+
+	&__yes
+		color #27ae60
+		font-weight 700
+
+	&__no
+		color #c1392b
+		font-weight 700
+
+// ── Z-score explainer ─────────────────────────────────────────────────────
+
+.zscore-explainer
+	margin 2rem 0
+
+.zscore-bar
+	display flex
+	border-radius 4px
+	overflow hidden
+	text-align center
+	margin-bottom 1rem
+
+	> div
+		flex 1
+		padding 1rem 0.5rem
+
+		span
+			display block
+			font-family $sans-display
+			font-weight 700
+			set-type-size(root, false)
+			margin-bottom 0.25rem
+
+		p
+			margin 0
+			set-type-size(xx-small, false)
+			font-family $sans
+			text-transform uppercase
+			letter-spacing 0.06em
+
+	&__coldspot
+		background-color #2980b9
+		color $white
+
+	&__null
+		background-color #ecf0f1
+		color #7f8c8d
+
+	&__hotspot
+		background-color #c1392b
+		color $white
+
+.zscore-caption
+	set-type-size(small, false)
+	color $gray
+	line-height 1.6
+	margin 0
